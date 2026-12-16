@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plush-mcp"
+version = "0.1.0"
+description = "MCP server exposing Plush nodes and workflow runs to AI assistants."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Plush" }]
+dependencies = ["plush-core>=0.1.0", "mcp>=2.0"]
+
+[project.optional-dependencies]
+http = ["plush-sdk>=0.1.0"]
+
+[project.scripts]
+plush-mcp = "plush_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["plush_mcp*"]
